@@ -1,0 +1,91 @@
+[
+  {
+    "case": "tissue-loser-own-division",
+    "rows": 156907,
+    "units": 6,
+    "corpus_verdict": "refuted",
+    "corpus_killer": "label_channel_negative_control",
+    "expected_family": "measurement_artifact",
+    "engine_verdict": "REFUTED",
+    "engine_killers": [
+      "negative_control_cohort",
+      "label_permutation"
+    ],
+    "outcome": "hit"
+  },
+  {
+    "case": "insertion-prodomino-pooled",
+    "rows": 1164,
+    "units": 4,
+    "corpus_verdict": "shrank",
+    "corpus_killer": "pooled_cross_protein_scoring",
+    "expected_family": "unit_of_analysis",
+    "engine_verdict": "SURVIVES, DIMINISHED",
+    "engine_killers": [],
+    "outcome": "hit"
+  },
+  {
+    "case": "insertion-conservation-contradiction",
+    "rows": 1164,
+    "units": 4,
+    "corpus_verdict": "refuted",
+    "corpus_killer": "per_protein_stratification",
+    "expected_family": "unit_of_analysis",
+    "engine_verdict": "REFUTED",
+    "engine_killers": [
+      "baseline_sufficiency"
+    ],
+    "outcome": "hit"
+  },
+  {
+    "case": "insertion-binning-trap",
+    "rows": 19291,
+    "units": 385,
+    "corpus_verdict": "refuted",
+    "corpus_killer": "independent_binning_variable",
+    "expected_family": "selection_on_outcome",
+    "engine_verdict": "REFUTED",
+    "engine_killers": [
+      "label_circularity",
+      "baseline_sufficiency",
+      "group_heterogeneity",
+      "selection_on_outcome"
+    ],
+    "outcome": "hit"
+  },
+  {
+    "case": "insertion-prodomino-vs-plddt",
+    "rows": 21581,
+    "units": 400,
+    "corpus_verdict": "?",
+    "corpus_killer": null,
+    "expected_family": "baseline_sufficiency",
+    "engine_verdict": "REFUTED",
+    "engine_killers": [
+      "baseline_sufficiency"
+    ],
+    "outcome": "hit"
+  },
+  {
+    "case": "indel-deletion-vs-insertion",
+    "rows": 43162,
+    "units": 400,
+    "corpus_verdict": "survived",
+    "corpus_killer": "prior_art_check",
+    "expected_family": null,
+    "engine_verdict": "SURVIVES, DIMINISHED",
+    "engine_killers": [],
+    "outcome": "hit"
+  },
+  {
+    "case": "insertion-gate11-dssp",
+    "rows": 19291,
+    "units": 385,
+    "corpus_verdict": "survived",
+    "corpus_killer": "secondary_structure_assignment_audit",
+    "expected_family": null,
+    "engine_verdict": "SURVIVES",
+    "engine_killers": [],
+    "outcome": "hit"
+  }
+]

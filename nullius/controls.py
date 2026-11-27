@@ -114,9 +114,14 @@ class BaselineSufficiency(Control):
             head = (f"{best['model']} predicts the outcome better "
                     f"({best['mean']:.3f} vs {claimed['mean']:.3f}), but the claim is a "
                     f"paired contrast, so this is context, not a refutation")
-        elif gap <= 0:
+        elif gap < -0.02:
             verdict = "refuted"
-            head = (f"{best['model']} MATCHES OR BEATS the claim "
+            head = (f"{best['model']} BEATS the claim "
+                    f"({best['mean']:.3f} vs {claimed['mean']:.3f})")
+        elif gap <= 0:
+            # A lead of under 0.02 either way is a tie, and a tie is a dent, not a kill.
+            verdict = "shrank"
+            head = (f"{best['model']} does as well as the claim "
                     f"({best['mean']:.3f} vs {claimed['mean']:.3f})")
         elif gap < 0.02:
             verdict = "shrank"
@@ -411,9 +416,9 @@ class SelectionOnOutcome(Control):
 
         if np.isfinite(shareval) and abs(shareval) > 0.3:
             verdict = "refuted"
-            head = (f"regressing on '{worst['conditioning_variable']}' is contaminated: "
-                    f"{abs(shareval)*100:.0f}% of the observed slope "
-                    f"({worst['observed_slope']:.3f}) appears under a null with no real relation")
+            head = (f"regressing on '{worst['conditioning_variable']}' is contaminated: the observed "
+                    f"slope is {worst['observed_slope']:.3f}, but a null with no real relation "
+                    f"already gives {worst['null_slope_mean']:.3f}")
         else:
             verdict = "survived"
             head = (f"conditioning on '{worst['conditioning_variable']}' induces little artefact "
@@ -620,8 +625,9 @@ class DynamicRange(Control):
             info["tie_fraction"] = ties
             info["iqr"] = float(y.quantile(0.75) - y.quantile(0.25))
             info["range"] = [float(y.min()), float(y.max())]
-            if ties > 0.5:
-                problems.append(f"{ties*100:.0f}% of outcome values are duplicates")
+            info["distinct_values"] = int(y.nunique())
+            if y.nunique() < 10:     # rounding alone (many duplicates) does not hurt a rank statistic
+                problems.append(f"the outcome takes only {y.nunique()} distinct values")
             if info["iqr"] == 0:
                 problems.append("interquartile range is zero")
 

@@ -19,7 +19,7 @@
       "family": "baseline_sufficiency",
       "applied": true,
       "verdict": "refuted",
-      "headline": "rival: plddt alone MATCHES OR BEATS the claim (0.598 vs 0.415)",
+      "headline": "rival: plddt alone BEATS the claim (0.598 vs 0.415)",
       "before": 0.4152889630741178,
       "after": 0.5975375649571296,
       "detail": {
@@ -1254,7 +1254,8 @@
         "range": [
           -6.526772254084255,
           5.433190348252194
-        ]
+        ],
+        "distinct_values": 9762
       },
       "why": "An assay that cannot express the outcome produces confident nulls."
     },

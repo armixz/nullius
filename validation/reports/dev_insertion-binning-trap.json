@@ -119,7 +119,7 @@
       "family": "baseline_sufficiency",
       "applied": true,
       "verdict": "refuted",
-      "headline": "rival: all cheap features MATCHES OR BEATS the claim (0.223 vs 0.113)",
+      "headline": "rival: all cheap features BEATS the claim (0.223 vs 0.113)",
       "before": 0.11321256841290286,
       "after": 0.22309292498052896,
       "detail": {
@@ -249,7 +249,7 @@
       "family": "selection_on_outcome",
       "applied": true,
       "verdict": "refuted",
-      "headline": "regressing on 'A' is contaminated: 981% of the observed slope (0.048) appears under a null with no real relation",
+      "headline": "regressing on 'A' is contaminated: the observed slope is 0.048, but a null with no real relation already gives 0.474",
       "before": 0.04829482321019829,
       "after": 0.06454291050224481,
       "detail": {
@@ -2676,7 +2676,8 @@
         "range": [
           -7.0975560664928405,
           5.959778845667486
-        ]
+        ],
+        "distinct_values": 19291
       },
       "why": "An assay that cannot express the outcome produces confident nulls."
     },

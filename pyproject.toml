@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nullius"
-version = "0.2.0"
+version = "0.3.0"
 description = "Run the controls an analysis left out: baseline, unit-of-analysis, leakage and measurement checks for claims made over a table."
 readme = "README.md"
 requires-python = ">=3.10"

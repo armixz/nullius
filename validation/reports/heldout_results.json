@@ -1,0 +1,58 @@
+[
+  {
+    "case": "H1 state-zeroshot",
+    "truth": "refuted",
+    "expected_family": "baseline_sufficiency",
+    "engine": "REFUTED",
+    "kills": [
+      "baseline_sufficiency",
+      "group_heterogeneity"
+    ],
+    "dents": [],
+    "outcome": "hit"
+  },
+  {
+    "case": "H2 pdz-calls",
+    "truth": "refuted",
+    "expected_family": "measurement_artifact",
+    "engine": "REFUTED",
+    "kills": [
+      "outcome_is_threshold"
+    ],
+    "dents": [],
+    "outcome": "hit"
+  },
+  {
+    "case": "H3 gate3",
+    "truth": "refuted",
+    "expected_family": "baseline_sufficiency",
+    "engine": "REFUTED",
+    "kills": [
+      "baseline_sufficiency"
+    ],
+    "dents": [
+      "pooled_vs_within"
+    ],
+    "outcome": "hit"
+  },
+  {
+    "case": "H4 trust-signal",
+    "truth": "shrank",
+    "expected_family": "baseline_sufficiency",
+    "engine": "SURVIVES",
+    "kills": [],
+    "dents": [],
+    "outcome": "miss"
+  },
+  {
+    "case": "H5 loser-neighbour (negative)",
+    "truth": "survived",
+    "expected_family": null,
+    "engine": "SURVIVES, DIMINISHED",
+    "kills": [],
+    "dents": [
+      "group_heterogeneity"
+    ],
+    "outcome": "hit"
+  }
+]

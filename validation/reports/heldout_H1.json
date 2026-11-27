@@ -18,7 +18,7 @@
       "family": "baseline_sufficiency",
       "applied": true,
       "verdict": "refuted",
-      "headline": "rival: all cheap features MATCHES OR BEATS the claim (0.290 vs 0.107)",
+      "headline": "rival: all cheap features BEATS the claim (0.290 vs 0.107)",
       "before": 0.10741983430709076,
       "after": 0.2895717471669427,
       "detail": {
@@ -106,25 +106,6 @@
         ]
       },
       "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
-    },
-    {
-      "name": "dynamic_range",
-      "family": "dynamic_range",
-      "applied": true,
-      "verdict": "shrank",
-      "headline": "50% of outcome values are duplicates",
-      "before": null,
-      "after": null,
-      "detail": {
-        "n": 480000,
-        "tie_fraction": 0.50248125,
-        "iqr": 0.066123,
-        "range": [
-          -3.3705,
-          2.5711
-        ]
-      },
-      "why": "An assay that cannot express the outcome produces confident nulls."
     },
     {
       "name": "label_permutation",
@@ -1604,6 +1585,26 @@
         "offset_vs_baserate_spearman": 0.3193553707529644
       },
       "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 480000 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 480000,
+        "tie_fraction": 0.50248125,
+        "iqr": 0.066123,
+        "range": [
+          -3.3705,
+          2.5711
+        ],
+        "distinct_values": 238809
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
     },
     {
       "name": "outcome_is_threshold",

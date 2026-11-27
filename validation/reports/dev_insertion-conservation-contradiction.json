@@ -21,7 +21,7 @@
       "family": "baseline_sufficiency",
       "applied": true,
       "verdict": "refuted",
-      "headline": "rival: plddt alone MATCHES OR BEATS the claim (0.666 vs 0.641)",
+      "headline": "rival: plddt alone BEATS the claim (0.666 vs 0.641)",
       "before": 0.6405086674178053,
       "after": 0.6660227673239617,
       "detail": {

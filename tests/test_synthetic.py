@@ -35,3 +35,18 @@ def test_a_real_effect_survives():
 def test_regressing_a_difference_on_its_own_component_is_caught():
     res = audit(synthetic.case_c())
     assert _by_name(res)["selection_on_outcome"].verdict == "refuted"
+
+
+def test_real_data_simpson_reversal_is_caught():
+    import penguins
+    r = _by_name(audit(penguins.build()))["pooled_vs_within"]
+    assert r.verdict == "refuted"
+    assert r.before > 0.5 and r.after < 0
+
+
+def test_html_report_is_self_contained():
+    from nullius import to_html
+    study = synthetic.case_a()
+    html = to_html(study, audit(study))
+    assert html.startswith("<!doctype html>") and "REFUTED" in html
+    assert "http://" not in html and "https://" not in html

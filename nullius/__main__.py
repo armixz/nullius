@@ -49,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--claim", default="", help="the claim in one sentence, for the report")
     a.add_argument("--drop", default=None, help="comma-separated columns to ignore")
     a.add_argument("--json", default=None, help="also write the full report as JSON here")
+    a.add_argument("--html", default=None, help="also write a self-contained HTML report here")
 
     ns = ap.parse_args(argv)
     df = _load(ns.table)
@@ -76,6 +77,10 @@ def main(argv: list[str] | None = None) -> int:
     if ns.json:
         Path(ns.json).write_text(to_json(study, results), encoding="utf-8")
         print(f"\nfull report -> {ns.json}")
+    if ns.html:
+        from .html import to_html
+        Path(ns.html).write_text(to_html(study, results), encoding="utf-8")
+        print(f"html report -> {ns.html}")
     return 0
 
 

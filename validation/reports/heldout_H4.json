@@ -160,7 +160,8 @@
         "range": [
           -0.14544498067416592,
           0.5575290733204726
-        ]
+        ],
+        "distinct_values": 240
       },
       "why": "An assay that cannot express the outcome produces confident nulls."
     },

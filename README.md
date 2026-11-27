@@ -9,25 +9,28 @@ checks and reports each number before and after.
 It does not re-run a paper's code. Tools that do that assume the author's analysis was the
 right analysis. Nullius asks what the analysis did not compare against.
 
-```
-$ python examples/synthetic.py
+![tests](https://github.com/armixz/nullius/actions/workflows/tests.yml/badge.svg)
 
-CLAIM     The fancy score predicts the outcome.
-DATA      3,600 rows, 30 units of 'unit', outcome 'outcome' (regression)
-VERDICT   REFUTED
-          5 controls ran; 2 killed it, 0 dented it, 3 it survived
+A real example, 342 rows of public data: "penguins with deeper bills are heavier". True inside
+every species, reversed once the species are pooled.
 
-[KILLED]  pooled_vs_within   (unit_of_analysis)
-          'fancy_score' ranks within units (0.355) but REVERSES when pooled (-0.588)
-[KILLED]  baseline_sufficiency   (baseline_sufficiency)
-          rival: cheap_feature alone MATCHES OR BEATS the claim (0.739 vs 0.355)
-```
+![Nullius audit of the penguins claim](docs/penguins.png)
 
 ## Install
 
 ```
-pip install -e .          # Python 3.10+, needs numpy, pandas, scipy, scikit-learn
-pytest                    # four tests on synthetic data with a known answer
+pip install git+https://github.com/armixz/nullius
+```
+
+Python 3.10+, with numpy, pandas, scipy and scikit-learn. To run the examples and tests,
+clone the repository instead:
+
+```
+git clone https://github.com/armixz/nullius && cd nullius
+pip install -e ".[dev]"
+python examples/penguins.py     # real data, runs offline
+python examples/synthetic.py    # three planted cases with a known answer
+pytest
 ```
 
 ## Use
@@ -37,7 +40,11 @@ Command line:
 ```
 python -m nullius audit table.csv --outcome y --claimed my_score --unit protein
 python -m nullius audit t.csv --outcome delta --claimed A --unit domain --derived "delta=A,G"
+python -m nullius audit table.csv --outcome y --claimed my_score --unit protein --html report.html
 ```
+
+`--html` writes a single self-contained file you can open in a browser or send to a colleague
+([example](docs/penguins_report.html)). `--json` writes the full numbers.
 
 Python:
 
@@ -92,6 +99,10 @@ record that can be run on a table.
 | Held-out, engine frozen first, 5 cases | 3 correct, 1 miss, 1 not scoreable | The miss was predicted in advance. The unscoreable case was a labelling error in the test, not the engine. |
 | Blind round 1, public tables from one paper, 4 audits | **4 of 7 kills were false alarms** | The most important number here. Version 1 scored 8-row units and misread consistently negative predictors. |
 | Blind round 2, after fixes, 5 audits | 5 of 5 pre-written predictions, no false alarm | A weak test: the tables are siblings of round 1. |
+
+The table describes versions 0.1 (frozen) and 0.2. Version 0.3 softened two rules (a tie
+with a rival is a dent, not a kill; rounded outcomes are no longer flagged) and every audit was
+re-run: no verdict changed.
 
 The pre-registrations are in `validation/PREREG_heldout.md` and `validation/PREREG_round2.md`.
 Every audit is in `validation/reports/` as JSON. The source tables belong to their authors and

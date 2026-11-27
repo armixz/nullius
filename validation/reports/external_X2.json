@@ -19,7 +19,7 @@
       "family": "baseline_sufficiency",
       "applied": true,
       "verdict": "refuted",
-      "headline": "rival: all cheap features MATCHES OR BEATS the claim (0.531 vs 0.422)",
+      "headline": "rival: all cheap features BEATS the claim (0.531 vs 0.422)",
       "before": 0.4217284810064793,
       "after": 0.5305476635888583,
       "detail": {
@@ -900,7 +900,8 @@
         "range": [
           -2.74987706436586,
           5.72103248233192
-        ]
+        ],
+        "distinct_values": 64455
       },
       "why": "An assay that cannot express the outcome produces confident nulls."
     },
