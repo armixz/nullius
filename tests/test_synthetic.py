@@ -48,5 +48,31 @@ def test_html_report_is_self_contained():
     from nullius import to_html
     study = synthetic.case_a()
     html = to_html(study, audit(study))
-    assert html.startswith("<!doctype html>") and "REFUTED" in html
+    assert html.startswith("<!doctype html>") and "Refuted." in html
     assert "http://" not in html and "https://" not in html
+
+
+def test_browser_interface_runs_an_audit_end_to_end():
+    import json
+    import threading
+    import urllib.request
+    from nullius import ui
+
+    srv = ui.make_server(0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d" % srv.server_address[1]
+    try:
+        page = urllib.request.urlopen(base + "/").read().decode()
+        assert "What claim do you want to test?" in page
+        ex = json.loads(urllib.request.urlopen(base + "/example").read())
+        cols = json.loads(urllib.request.urlopen(urllib.request.Request(
+            base + "/columns", data=ex["csv"].encode(), method="POST")).read())
+        assert cols["rows"] == 3600 and any(c["name"] == "unit" and c["groupable"] for c in cols["columns"])
+        body = json.dumps({"csv": ex["csv"], "outcome": ex["outcome"], "claimed": ex["claimed"],
+                           "unit": ex["unit"], "kind": "prediction", "claim": ex["claim"]}).encode()
+        out = json.loads(urllib.request.urlopen(urllib.request.Request(
+            base + "/audit", data=body, method="POST")).read())
+        assert out["verdict"] == "REFUTED" and "Refuted." in out["html"]
+    finally:
+        srv.shutdown()
+        srv.server_close()

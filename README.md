@@ -14,7 +14,7 @@ right analysis. Nullius asks what the analysis did not compare against.
 A real example, 342 rows of public data: "penguins with deeper bills are heavier". True inside
 every species, reversed once the species are pooled.
 
-![Nullius audit of the penguins claim](docs/penguins.png)
+![Nullius report for the penguins claim](docs/report.png)
 
 ## Install
 
@@ -35,6 +35,16 @@ pytest
 
 ## Use
 
+In the browser, on your own machine:
+
+```
+python -m nullius ui
+```
+
+This opens a local page where you choose a table, pick the outcome, the claimed predictor and
+the unit of analysis, and read the report. It listens on 127.0.0.1 only, so the table never
+leaves your computer. "Load a built-in example" shows a full run without any data of your own.
+
 Command line:
 
 ```
@@ -42,6 +52,10 @@ python -m nullius audit table.csv --outcome y --claimed my_score --unit protein
 python -m nullius audit t.csv --outcome delta --claimed A --unit domain --derived "delta=A,G"
 python -m nullius audit table.csv --outcome y --claimed my_score --unit protein --html report.html
 ```
+
+The same output in the terminal:
+
+![Terminal output](docs/penguins.png)
 
 `--html` writes a single self-contained file you can open in a browser or send to a colleague
 ([example](docs/penguins_report.html)). `--json` writes the full numbers.

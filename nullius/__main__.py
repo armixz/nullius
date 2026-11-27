@@ -1,5 +1,6 @@
 """Command line: run the control battery against a table.
 
+    python -m nullius ui                      # local browser interface
     python -m nullius audit table.csv --outcome y --claimed prodomino --unit protein
     python -m nullius audit g11.csv  --outcome delta --claimed A --unit domain \
         --derived "delta=A,G" --kind contrast --json report.json
@@ -51,7 +52,15 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--json", default=None, help="also write the full report as JSON here")
     a.add_argument("--html", default=None, help="also write a self-contained HTML report here")
 
+    u = sub.add_parser("ui", help="open the local browser interface")
+    u.add_argument("--port", type=int, default=8765)
+    u.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+
     ns = ap.parse_args(argv)
+    if ns.cmd == "ui":
+        from .ui import serve
+        serve(ns.port, open_browser=not ns.no_browser)
+        return 0
     df = _load(ns.table)
     if ns.drop:
         df = df.drop(columns=[c for c in ns.drop.split(",") if c in df.columns])
