@@ -1,0 +1,245 @@
+{
+  "claim": "Agreement with a cross-line lookup is a trust signal that ranks the model's accuracy.",
+  "outcome": "accuracy",
+  "unit": "line",
+  "n_rows": 240,
+  "n_units": 4,
+  "claimed_features": [
+    "S1_agreement_with_lookup"
+  ],
+  "rival_features": [
+    "S2_predicted_effect_size"
+  ],
+  "verdict": "SURVIVES",
+  "controls": [
+    {
+      "name": "label_permutation",
+      "family": "permutation",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'S1_agreement_with_lookup' scores 0.646; within-unit permutation null 0.001 +/- 0.067, empirical p = 0.000",
+      "before": 0.6461656015559876,
+      "after": 0.0007145873853848291,
+      "detail": {
+        "p_value": 0.0,
+        "null_mean": 0.0007145873853848291,
+        "null_sd": 0.06738374816926662,
+        "n_permutations": 500
+      },
+      "why": "Permuting within units preserves unit structure, so the null keeps the confounds."
+    },
+    {
+      "name": "baseline_sufficiency",
+      "family": "baseline_sufficiency",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "the claim leads the best cheap rival by 0.141 (0.646 vs 0.506)",
+      "before": 0.6461656015559879,
+      "after": 0.5056543484301196,
+      "detail": {
+        "table": [
+          {
+            "model": "CLAIMED (S1_agreement_with_lookup)",
+            "mean": 0.6461656015559879,
+            "worst": 0.5662684078910809,
+            "n_groups": 4
+          },
+          {
+            "model": "CLAIMED (S1_agreement_with_lookup), fitted across units",
+            "mean": 0.6461656015559879,
+            "worst": 0.5662684078910809,
+            "n_groups": 4
+          },
+          {
+            "model": "rival: S2_predicted_effect_size alone",
+            "mean": 0.5056543484301196,
+            "worst": 0.3786051681022507,
+            "n_groups": 4
+          }
+        ]
+      },
+      "why": "A claim earns its complexity only against the cheapest thing that could work. Evaluated leave-one-group-out where a grouping exists."
+    },
+    {
+      "name": "group_heterogeneity",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'S1_agreement_with_lookup' varies across units no more than sampling noise explains (sd 0.057 vs 0.106 expected)",
+      "before": 0.056592874149107124,
+      "after": 0.10554999825104791,
+      "detail": {
+        "features": [
+          {
+            "feature": "S1_agreement_with_lookup",
+            "mean": 0.6461656015559876,
+            "min": 0.5662684078910809,
+            "max": 0.7149208113364821,
+            "spread": 0.1486524034454012,
+            "sd_across_units": 0.056592874149107124,
+            "sd_expected_from_noise": 0.10554999825104791,
+            "share_of_variance_that_is_real": 0.0,
+            "units_below_chance": 0,
+            "n_units": 4
+          },
+          {
+            "feature": "S2_predicted_effect_size",
+            "mean": 0.5056543484301194,
+            "min": 0.3786051681022505,
+            "max": 0.6037232564601276,
+            "spread": 0.2251180883578771,
+            "sd_across_units": 0.08098926713240702,
+            "sd_expected_from_noise": 0.10664446633031127,
+            "share_of_variance_that_is_real": 0.0,
+            "units_below_chance": 0,
+            "n_units": 4
+          }
+        ]
+      },
+      "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
+    },
+    {
+      "name": "pooled_vs_within",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'S1_agreement_with_lookup' holds up pooled (0.642 vs 0.646 within)",
+      "before": 0.6461656015559879,
+      "after": 0.6424755638118717,
+      "detail": {
+        "features": [
+          {
+            "feature": "S1_agreement_with_lookup",
+            "pooled": 0.6424755638118717,
+            "within_mean": 0.6461656015559879,
+            "within_min": 0.5662684078910809,
+            "per_group": {
+              "hepg2": {
+                "score": 0.7149208113364826,
+                "mean_feature": 0.20541557017431217,
+                "base_rate": 0.16719804008867825,
+                "n": 60
+              },
+              "jurkat": {
+                "score": 0.6231175326479579,
+                "mean_feature": 0.3608111088465767,
+                "base_rate": 0.18779874965583016,
+                "n": 60
+              },
+              "k562": {
+                "score": 0.6803556543484303,
+                "mean_feature": 0.30072093949607354,
+                "base_rate": 0.17046631416131744,
+                "n": 60
+              },
+              "rpe1": {
+                "score": 0.5662684078910809,
+                "mean_feature": 0.19188217858972234,
+                "base_rate": 0.10837479066477686,
+                "n": 60
+              }
+            }
+          }
+        ],
+        "offset_vs_baserate_spearman": 1.0
+      },
+      "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 240 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 240,
+        "tie_fraction": 0.0,
+        "iqr": 0.20283589906747335,
+        "range": [
+          -0.14544498067416592,
+          0.5575290733204726
+        ]
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
+    },
+    {
+      "name": "outcome_is_threshold",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: binary outcomes only",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "unit_identity_baseline",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: needs a binary outcome and a unit column",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "negative_control_cohort",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no negative-control table supplied",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "label_circularity",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical column to check",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "selection_on_outcome",
+      "family": "selection_on_outcome",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: outcome not declared as derived from measured columns",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "composition_confound",
+      "family": "composition_confound",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical class column to compare across",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "identity_leakage",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no identity columns declared",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    }
+  ]
+}

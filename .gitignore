@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# private working material: source tables belonging to other people, logs, scratch
+cases/
+POST_DRAFT.md

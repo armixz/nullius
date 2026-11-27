@@ -1,0 +1,312 @@
+{
+  "claim": "Wild-type cells with a loser neighbour divide more than those without, at matched density.",
+  "outcome": "y_div",
+  "unit": "field",
+  "n_rows": 148930,
+  "n_units": 6,
+  "claimed_features": [
+    "has_minority_neighbour"
+  ],
+  "rival_features": [
+    "density",
+    "t",
+    "n_nb"
+  ],
+  "verdict": "SURVIVES, DIMINISHED",
+  "controls": [
+    {
+      "name": "group_heterogeneity",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "shrank",
+      "headline": "'has_minority_neighbour' really does vary across units (0.500 to 0.530, 80% beyond noise) -- the average is still an average, but it is not a universal rule",
+      "before": 0.010974654858542493,
+      "after": 0.0049424232956863535,
+      "detail": {
+        "features": [
+          {
+            "feature": "has_minority_neighbour",
+            "mean": 0.5116529431905062,
+            "min": 0.49977903860409423,
+            "max": 0.5296026932986158,
+            "spread": 0.02982365469452153,
+            "sd_across_units": 0.010974654858542493,
+            "sd_expected_from_noise": 0.0049424232956863535,
+            "share_of_variance_that_is_real": 0.7971859050149602,
+            "units_below_chance": 1,
+            "n_units": 6
+          },
+          {
+            "feature": "density",
+            "mean": 0.46597695019005286,
+            "min": 0.4027153695464009,
+            "max": 0.5418325778672632,
+            "spread": 0.13911720832086233,
+            "sd_across_units": 0.045589775309549795,
+            "sd_expected_from_noise": 0.0073999912015632165,
+            "share_of_variance_that_is_real": 0.9736532225386986,
+            "units_below_chance": 1,
+            "n_units": 6
+          },
+          {
+            "feature": "t",
+            "mean": 0.47681881740276005,
+            "min": 0.4040417218919902,
+            "max": 0.5673320084051607,
+            "spread": 0.1632902865131705,
+            "sd_across_units": 0.053143586556341826,
+            "sd_expected_from_noise": 0.006789636336423778,
+            "share_of_variance_that_is_real": 0.9836773260586341,
+            "units_below_chance": 2,
+            "n_units": 6
+          },
+          {
+            "feature": "n_nb",
+            "mean": 0.5574520861471205,
+            "min": 0.5395740327917251,
+            "max": 0.572370489368746,
+            "spread": 0.032796456577020905,
+            "sd_across_units": 0.009986787110084246,
+            "sd_expected_from_noise": 0.0072278415654823775,
+            "share_of_variance_that_is_real": 0.47619979460531436,
+            "units_below_chance": 0,
+            "n_units": 6
+          }
+        ]
+      },
+      "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
+    },
+    {
+      "name": "negative_control_cohort",
+      "family": "measurement_artifact",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "negative-control cohort shows no label effect (risk ratio 1.01, 95% 0.89-1.13); main contrast 1.12 (1.05-1.21)",
+      "before": 1.11743062877888,
+      "after": 1.0083233957978583,
+      "detail": {
+        "main_rr": 1.11743062877888,
+        "main_ci95": [
+          1.0487586880765118,
+          1.212734453487576
+        ],
+        "negative_control_rr": 1.0083233957978583,
+        "negative_control_ci95": [
+          0.8941246102585737,
+          1.1333616403133915
+        ],
+        "stratified_by": "density",
+        "n_main": 148930,
+        "n_negative_control": 90730
+      },
+      "why": "If two groups differ only by a label and still differ in the outcome, the instrument is measuring the label."
+    },
+    {
+      "name": "baseline_sufficiency",
+      "family": "baseline_sufficiency",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "rival: all cheap features predicts the outcome better (0.568 vs 0.512), but the claim is a paired contrast, so this is context, not a refutation",
+      "before": 0.5116529431905064,
+      "after": 0.567906344102327,
+      "detail": {
+        "table": [
+          {
+            "model": "rival: all cheap features",
+            "mean": 0.567906344102327,
+            "worst": 0.5279948602056895,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: n_nb alone",
+            "mean": 0.5574520861471205,
+            "worst": 0.5395740327917251,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: density alone",
+            "mean": 0.5340230498099471,
+            "worst": 0.45816742213273676,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: t alone",
+            "mean": 0.52318118259724,
+            "worst": 0.4326679915948394,
+            "n_groups": 6
+          },
+          {
+            "model": "CLAIMED (has_minority_neighbour), fitted across units",
+            "mean": 0.5116529431905064,
+            "worst": 0.49977903860409423,
+            "n_groups": 6
+          },
+          {
+            "model": "CLAIMED (has_minority_neighbour)",
+            "mean": 0.5116529431905064,
+            "worst": 0.49977903860409423,
+            "n_groups": 6
+          }
+        ]
+      },
+      "why": "A claim earns its complexity only against the cheapest thing that could work. Evaluated leave-one-group-out where a grouping exists."
+    },
+    {
+      "name": "label_permutation",
+      "family": "permutation",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'has_minority_neighbour' scores 0.512; within-unit permutation null 0.500 +/- 0.002, empirical p = 0.000",
+      "before": 0.5116529431905062,
+      "after": 0.5001062894000925,
+      "detail": {
+        "p_value": 0.0,
+        "null_mean": 0.5001062894000925,
+        "null_sd": 0.002274130800409431,
+        "n_permutations": 200
+      },
+      "why": "Permuting within units preserves unit structure, so the null keeps the confounds."
+    },
+    {
+      "name": "pooled_vs_within",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'has_minority_neighbour' holds up pooled (0.511 vs 0.512 within)",
+      "before": 0.5116529431905064,
+      "after": 0.5111011503247553,
+      "detail": {
+        "features": [
+          {
+            "feature": "has_minority_neighbour",
+            "pooled": 0.5111011503247553,
+            "within_mean": 0.5116529431905064,
+            "within_min": 0.49977903860409423,
+            "per_group": {
+              "0": {
+                "score": 0.5095673799520437,
+                "mean_feature": 0.15329231574813457,
+                "base_rate": 0.05781734083867871,
+                "n": 22917
+              },
+              "1": {
+                "score": 0.49977903860409423,
+                "mean_feature": 0.12874722758818058,
+                "base_rate": 0.04571796522858983,
+                "n": 27954
+              },
+              "2": {
+                "score": 0.5296026932986159,
+                "mean_feature": 0.19724855921174939,
+                "base_rate": 0.049312139802937346,
+                "n": 21516
+              },
+              "3": {
+                "score": 0.523204987964178,
+                "mean_feature": 0.2542018180629128,
+                "base_rate": 0.04182198678961481,
+                "n": 30582
+              },
+              "4": {
+                "score": 0.503213244372215,
+                "mean_feature": 0.19030520646319568,
+                "base_rate": 0.06358815915828149,
+                "n": 23951
+              },
+              "5": {
+                "score": 0.5045503149518907,
+                "mean_feature": 0.12830531576556112,
+                "base_rate": 0.03911858246251704,
+                "n": 22010
+              }
+            }
+          }
+        ],
+        "offset_vs_baserate_spearman": 0.2571428571428572
+      },
+      "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "outcome_is_threshold",
+      "family": "measurement_artifact",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "no column separates the outcome perfectly",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 148930 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 148930,
+        "positive_rate": 0.04919760961525549,
+        "n_positive": 7327,
+        "units_with_one_class_only": []
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
+    },
+    {
+      "name": "unit_identity_baseline",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: fewer than 20 units",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "label_circularity",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical column to check",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "selection_on_outcome",
+      "family": "selection_on_outcome",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: outcome not declared as derived from measured columns",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "composition_confound",
+      "family": "composition_confound",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical class column to compare across",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "identity_leakage",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no identity columns declared",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    }
+  ]
+}

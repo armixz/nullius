@@ -1,0 +1,257 @@
+{
+  "claim": "INDELi-E predicts the effect of deletions in independent ProteinGym domains.",
+  "outcome": "ddG",
+  "unit": "domain",
+  "n_rows": 1481,
+  "n_units": 6,
+  "claimed_features": [
+    "indeli_e"
+  ],
+  "rival_features": [
+    "Pos"
+  ],
+  "verdict": "SURVIVES, DIMINISHED",
+  "controls": [
+    {
+      "name": "group_heterogeneity",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "shrank",
+      "headline": "'indeli_e' varies really across units (-0.643 to -0.195; 77% of the variance exceeds sampling noise)",
+      "before": 0.16144159887968512,
+      "after": 0.0769474449327937,
+      "detail": {
+        "features": [
+          {
+            "feature": "indeli_e",
+            "mean": -0.44648969120786325,
+            "min": -0.6425953079178885,
+            "max": -0.19516280021363325,
+            "spread": 0.4474325077042553,
+            "sd_across_units": 0.16144159887968512,
+            "sd_expected_from_noise": 0.0769474449327937,
+            "share_of_variance_that_is_real": 0.7728265848752861,
+            "units_below_chance": 0,
+            "n_units": 6
+          },
+          {
+            "feature": "Pos",
+            "mean": -0.04468803089160087,
+            "min": -0.6059384164222874,
+            "max": 0.5397605142054789,
+            "spread": 1.1456989306277663,
+            "sd_across_units": 0.3548425334808908,
+            "sd_expected_from_noise": 0.07246060494693027,
+            "share_of_variance_that_is_real": 0.95830033478195,
+            "units_below_chance": 3,
+            "n_units": 6
+          }
+        ]
+      },
+      "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
+    },
+    {
+      "name": "label_permutation",
+      "family": "permutation",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'indeli_e' scores -0.446; within-unit permutation null 0.001 +/- 0.036, empirical p = 0.000",
+      "before": -0.44648969120786325,
+      "after": 0.0012761600217849954,
+      "detail": {
+        "p_value": 0.0,
+        "null_mean": 0.0012761600217849954,
+        "null_sd": 0.035902041308847846,
+        "n_permutations": 500
+      },
+      "why": "Permuting within units preserves unit structure, so the null keeps the confounds."
+    },
+    {
+      "name": "baseline_sufficiency",
+      "family": "baseline_sufficiency",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "the claim leads the best cheap rival by 0.402 (0.446 vs 0.045)",
+      "before": 0.44648969120786325,
+      "after": 0.044688030891600915,
+      "detail": {
+        "table": [
+          {
+            "model": "CLAIMED (indeli_e)",
+            "mean": 0.44648969120786325,
+            "worst": 0.19516280021363328,
+            "n_groups": 6
+          },
+          {
+            "model": "CLAIMED (indeli_e), fitted across units",
+            "mean": 0.44648969120786325,
+            "worst": 0.19516280021363328,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: Pos alone",
+            "mean": 0.044688030891600915,
+            "worst": -0.5397605142054787,
+            "n_groups": 6
+          }
+        ]
+      },
+      "why": "A claim earns its complexity only against the cheapest thing that could work. Evaluated leave-one-group-out where a grouping exists."
+    },
+    {
+      "name": "pooled_vs_within",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'indeli_e' holds up pooled (-0.412 vs -0.446 within)",
+      "before": -0.44648969120786325,
+      "after": -0.4117822712862613,
+      "detail": {
+        "features": [
+          {
+            "feature": "indeli_e",
+            "pooled": -0.4117822712862613,
+            "within_mean": -0.44648969120786325,
+            "within_min": -0.6425953079178884,
+            "per_group": {
+              "A4_HUMAN": {
+                "score": -0.6425953079178884,
+                "mean_feature": 1.5064563558363704,
+                "base_rate": -1.2057531071182748,
+                "n": 32
+              },
+              "BLAT_ECOLX": {
+                "score": -0.5926826221028859,
+                "mean_feature": 1.8995870125174887,
+                "base_rate": 0.07756826354871794,
+                "n": 195
+              },
+              "KCNJ2_HUMAN": {
+                "score": -0.19516280021363328,
+                "mean_feature": 1.7747685936389324,
+                "base_rate": -1.229119555585277,
+                "n": 343
+              },
+              "P53_HUMAN": {
+                "score": -0.34781156199857266,
+                "mean_feature": 1.9526384303385729,
+                "base_rate": 0.4363185245753969,
+                "n": 168
+              },
+              "PTEN_HUMAN": {
+                "score": -0.5590127921500909,
+                "mean_feature": 1.9274617140069954,
+                "base_rate": -1.9959490206581738,
+                "n": 314
+              },
+              "S22A1_HUMAN": {
+                "score": -0.3416730628641083,
+                "mean_feature": 2.1392814524964443,
+                "base_rate": -1.8958477169121988,
+                "n": 429
+              }
+            }
+          }
+        ],
+        "offset_vs_baserate_spearman": -0.14285714285714288
+      },
+      "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 1481 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 1481,
+        "tie_fraction": 0.02025658338960162,
+        "iqr": 2.8655825449999996,
+        "range": [
+          -5.847873802,
+          5.639353623
+        ]
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
+    },
+    {
+      "name": "outcome_is_threshold",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: binary outcomes only",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "unit_identity_baseline",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: needs a binary outcome and a unit column",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "negative_control_cohort",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no negative-control table supplied",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "label_circularity",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical column to check",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "selection_on_outcome",
+      "family": "selection_on_outcome",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: outcome not declared as derived from measured columns",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "composition_confound",
+      "family": "composition_confound",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical class column to compare across",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "identity_leakage",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no identity columns declared",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    }
+  ]
+}

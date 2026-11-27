@@ -1,0 +1,37 @@
+"""The engine must kill planted artefacts and let a real effect through."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "examples"))
+
+from nullius import audit, verdict_of  # noqa: E402
+import synthetic  # noqa: E402
+
+
+def _by_name(results):
+    return {r.name: r for r in results}
+
+
+def test_cheap_rival_kills_the_fancy_score():
+    res = audit(synthetic.case_a())
+    assert verdict_of(res) == "REFUTED"
+    assert _by_name(res)["baseline_sufficiency"].verdict == "refuted"
+
+
+def test_scores_at_unit_offsets_lose_when_pooled():
+    r = _by_name(audit(synthetic.case_a()))["pooled_vs_within"]
+    assert r.verdict in {"refuted", "shrank"}
+    assert r.after < r.before
+
+
+def test_a_real_effect_survives():
+    res = audit(synthetic.case_b())
+    assert verdict_of(res) != "REFUTED"
+    assert _by_name(res)["baseline_sufficiency"].verdict == "survived"
+    assert _by_name(res)["label_permutation"].verdict == "survived"
+
+
+def test_regressing_a_difference_on_its_own_component_is_caught():
+    res = audit(synthetic.case_c())
+    assert _by_name(res)["selection_on_outcome"].verdict == "refuted"

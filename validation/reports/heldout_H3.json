@@ -1,0 +1,302 @@
+{
+  "claim": "ProDomino predicts insertion tolerance in TEM-1, DHFR and Kir2.1.",
+  "outcome": "score",
+  "unit": "protein",
+  "n_rows": 886,
+  "n_units": 3,
+  "claimed_features": [
+    "prodomino"
+  ],
+  "rival_features": [
+    "plddt",
+    "rsa",
+    "is_loop",
+    "dist_term"
+  ],
+  "verdict": "REFUTED",
+  "controls": [
+    {
+      "name": "baseline_sufficiency",
+      "family": "baseline_sufficiency",
+      "applied": true,
+      "verdict": "refuted",
+      "headline": "rival: plddt alone MATCHES OR BEATS the claim (0.613 vs 0.419)",
+      "before": 0.41923768581078846,
+      "after": 0.6133360157539484,
+      "detail": {
+        "table": [
+          {
+            "model": "rival: plddt alone",
+            "mean": 0.6133360157539484,
+            "worst": 0.47799601885908366,
+            "n_groups": 3
+          },
+          {
+            "model": "rival: all cheap features",
+            "mean": 0.5137668891737204,
+            "worst": 0.41851809564750636,
+            "n_groups": 3
+          },
+          {
+            "model": "rival: rsa alone",
+            "mean": 0.49127107150674815,
+            "worst": 0.37622010955463503,
+            "n_groups": 3
+          },
+          {
+            "model": "CLAIMED (prodomino), fitted across units",
+            "mean": 0.41923768581078846,
+            "worst": 0.37955214525758196,
+            "n_groups": 3
+          },
+          {
+            "model": "CLAIMED (prodomino)",
+            "mean": 0.41923768581078846,
+            "worst": 0.37955214525758196,
+            "n_groups": 3
+          },
+          {
+            "model": "rival: dist_term alone",
+            "mean": 0.3867115973879787,
+            "worst": 0.21613171438612197,
+            "n_groups": 3
+          },
+          {
+            "model": "rival: is_loop alone",
+            "mean": 0.181884697197325,
+            "worst": 0.15650018090770437,
+            "n_groups": 3
+          }
+        ]
+      },
+      "why": "A claim earns its complexity only against the cheapest thing that could work. Evaluated leave-one-group-out where a grouping exists."
+    },
+    {
+      "name": "pooled_vs_within",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "shrank",
+      "headline": "'prodomino' loses 0.159 when pooled (0.419 within -> 0.260 pooled)",
+      "before": 0.41923768581078846,
+      "after": 0.2600282530904543,
+      "detail": {
+        "features": [
+          {
+            "feature": "prodomino",
+            "pooled": 0.2600282530904543,
+            "within_mean": 0.41923768581078846,
+            "within_min": 0.37955214525758196,
+            "per_group": {
+              "DHFR": {
+                "score": 0.37955214525758196,
+                "mean_feature": 0.01923843448465635,
+                "base_rate": 0.3804425675675676,
+                "n": 185
+              },
+              "Kir2.1": {
+                "score": 0.41498402144844054,
+                "mean_feature": 0.15465481057929406,
+                "base_rate": -0.6928441058337236,
+                "n": 427
+              },
+              "TEM1": {
+                "score": 0.4631768907263429,
+                "mean_feature": 0.015165607762003755,
+                "base_rate": 0.12952270173562003,
+                "n": 274
+              }
+            }
+          }
+        ],
+        "offset_vs_baserate_spearman": -0.5
+      },
+      "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "label_permutation",
+      "family": "permutation",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'prodomino' scores 0.419; within-unit permutation null -0.001 +/- 0.036, empirical p = 0.000",
+      "before": 0.41923768581078846,
+      "after": -0.0009509417450153134,
+      "detail": {
+        "p_value": 0.0,
+        "null_mean": -0.0009509417450153134,
+        "null_sd": 0.035949796819740705,
+        "n_permutations": 500
+      },
+      "why": "Permuting within units preserves unit structure, so the null keeps the confounds."
+    },
+    {
+      "name": "group_heterogeneity",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'prodomino' varies across units no more than sampling noise explains (sd 0.034 vs 0.043 expected)",
+      "before": 0.03427190062874053,
+      "after": 0.04340478560755464,
+      "detail": {
+        "features": [
+          {
+            "feature": "prodomino",
+            "mean": 0.41923768581078846,
+            "min": 0.3795521452575819,
+            "max": 0.46317689072634294,
+            "spread": 0.08362474546876103,
+            "sd_across_units": 0.03427190062874053,
+            "sd_expected_from_noise": 0.04340478560755464,
+            "share_of_variance_that_is_real": 0.0,
+            "units_below_chance": 0,
+            "n_units": 3
+          },
+          {
+            "feature": "plddt",
+            "mean": -0.6133360157539484,
+            "min": -0.7343605741857423,
+            "max": -0.47799601885908355,
+            "spread": 0.25636455532665875,
+            "sd_across_units": 0.10514876807251507,
+            "sd_expected_from_noise": 0.04602830412735215,
+            "share_of_variance_that_is_real": 0.8083796759369748,
+            "units_below_chance": 0,
+            "n_units": 3
+          },
+          {
+            "feature": "rsa",
+            "mean": 0.49127107150674826,
+            "min": 0.3762201095546351,
+            "max": 0.6370606243931729,
+            "spread": 0.2608405148385378,
+            "sd_across_units": 0.10868329916099825,
+            "sd_expected_from_noise": 0.04540244879966025,
+            "share_of_variance_that_is_real": 0.8254849330785247,
+            "units_below_chance": 0,
+            "n_units": 3
+          },
+          {
+            "feature": "is_loop",
+            "mean": 0.181884697197325,
+            "min": 0.15650018090770432,
+            "max": 0.19471877756015882,
+            "spread": 0.0382185966524545,
+            "sd_across_units": 0.017949937121246214,
+            "sd_expected_from_noise": 0.04159370159965356,
+            "share_of_variance_that_is_real": 0.0,
+            "units_below_chance": 0,
+            "n_units": 3
+          },
+          {
+            "feature": "dist_term",
+            "mean": -0.3867115973879787,
+            "min": -0.5942408206759283,
+            "max": -0.216131714386122,
+            "spread": 0.3781091062898063,
+            "sd_across_units": 0.15655790063211358,
+            "sd_expected_from_noise": 0.04681250367473952,
+            "share_of_variance_that_is_real": 0.9105925393426969,
+            "units_below_chance": 0,
+            "n_units": 3
+          }
+        ]
+      },
+      "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 886 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 886,
+        "tie_fraction": 0.02144469525959368,
+        "iqr": 0.733124196,
+        "range": [
+          -5.533481994,
+          4.566896679
+        ]
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
+    },
+    {
+      "name": "outcome_is_threshold",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: binary outcomes only",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "unit_identity_baseline",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: needs a binary outcome and a unit column",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "negative_control_cohort",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no negative-control table supplied",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "label_circularity",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical column to check",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "selection_on_outcome",
+      "family": "selection_on_outcome",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: outcome not declared as derived from measured columns",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "composition_confound",
+      "family": "composition_confound",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical class column to compare across",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "identity_leakage",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no identity columns declared",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "claim": "Loser cells divide at a different rate than wild-type cells at matched density.",
+  "outcome": "y_div",
+  "unit": "field",
+  "n_rows": 156907,
+  "n_units": 6,
+  "claimed_features": [
+    "minority_label"
+  ],
+  "rival_features": [
+    "density",
+    "t"
+  ],
+  "verdict": "REFUTED",
+  "controls": [
+    {
+      "name": "negative_control_cohort",
+      "family": "measurement_artifact",
+      "applied": true,
+      "verdict": "refuted",
+      "headline": "the LABEL ALONE shifts the outcome: risk ratio 0.75 (95% 0.69-0.83) in a cohort where exposed and reference are biologically identical; the main contrast (0.99, 0.73-1.23) cannot be read at face value",
+      "before": 0.9897445685186596,
+      "after": 0.7468271267643093,
+      "detail": {
+        "main_rr": 0.9897445685186596,
+        "main_ci95": [
+          0.7278305891444703,
+          1.2258001746908218
+        ],
+        "negative_control_rr": 0.7468271267643093,
+        "negative_control_ci95": [
+          0.6928694419951936,
+          0.8258597453465935
+        ],
+        "stratified_by": "density",
+        "n_main": 156907,
+        "n_negative_control": 155091
+      },
+      "why": "If two groups differ only by a label and still differ in the outcome, the instrument is measuring the label."
+    },
+    {
+      "name": "label_permutation",
+      "family": "permutation",
+      "applied": true,
+      "verdict": "refuted",
+      "headline": "'minority_label' scores 0.501; within-unit permutation null 0.500 +/- 0.001, empirical p = 0.470",
+      "before": 0.5008632136572916,
+      "after": 0.4998832080098258,
+      "detail": {
+        "p_value": 0.47,
+        "null_mean": 0.4998832080098258,
+        "null_sd": 0.0013071384812150546,
+        "n_permutations": 200
+      },
+      "why": "Permuting within units preserves unit structure, so the null keeps the confounds."
+    },
+    {
+      "name": "group_heterogeneity",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "shrank",
+      "headline": "'minority_label' really does vary across units (0.490 to 0.516, 91% beyond noise) -- the average is still an average, but it is not a universal rule",
+      "before": 0.008652644214945621,
+      "after": 0.0026261413117679103,
+      "detail": {
+        "features": [
+          {
+            "feature": "minority_label",
+            "mean": 0.5008632136572916,
+            "min": 0.48960697092096694,
+            "max": 0.5163836020597653,
+            "spread": 0.026776631138798357,
+            "sd_across_units": 0.008652644214945621,
+            "sd_expected_from_noise": 0.0026261413117679103,
+            "share_of_variance_that_is_real": 0.9078832747741353,
+            "units_below_chance": 3,
+            "n_units": 6
+          },
+          {
+            "feature": "density",
+            "mean": 0.47570569460271955,
+            "min": 0.4227322906209954,
+            "max": 0.5452445290674255,
+            "spread": 0.12251223844643011,
+            "sd_across_units": 0.0408278284478919,
+            "sd_expected_from_noise": 0.007434788531289261,
+            "share_of_variance_that_is_real": 0.9668392245224884,
+            "units_below_chance": 1,
+            "n_units": 6
+          },
+          {
+            "feature": "t",
+            "mean": 0.4825383018359828,
+            "min": 0.41714431671932667,
+            "max": 0.5722126014697296,
+            "spread": 0.15506828475040296,
+            "sd_across_units": 0.051216553350901056,
+            "sd_expected_from_noise": 0.007064896844475642,
+            "share_of_variance_that_is_real": 0.9809720959813713,
+            "units_below_chance": 2,
+            "n_units": 6
+          }
+        ]
+      },
+      "why": "A pooled number is a weighted average. But per-unit estimates scatter from noise alone, so heterogeneity counts only above what permutation produces."
+    },
+    {
+      "name": "baseline_sufficiency",
+      "family": "baseline_sufficiency",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "rival: density alone predicts the outcome better (0.524 vs 0.501), but the claim is a paired contrast, so this is context, not a refutation",
+      "before": 0.5008632136572916,
+      "after": 0.5242943053972803,
+      "detail": {
+        "table": [
+          {
+            "model": "rival: density alone",
+            "mean": 0.5242943053972803,
+            "worst": 0.4547554709325745,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: t alone",
+            "mean": 0.5174616981640172,
+            "worst": 0.42778739853027037,
+            "n_groups": 6
+          },
+          {
+            "model": "CLAIMED (minority_label)",
+            "mean": 0.5008632136572916,
+            "worst": 0.48960697092096694,
+            "n_groups": 6
+          },
+          {
+            "model": "CLAIMED (minority_label), fitted across units",
+            "mean": 0.4954020129707031,
+            "worst": 0.4836163979402346,
+            "n_groups": 6
+          },
+          {
+            "model": "rival: all cheap features",
+            "mean": 0.46102270575114773,
+            "worst": 0.4209392764234889,
+            "n_groups": 6
+          }
+        ]
+      },
+      "why": "A claim earns its complexity only against the cheapest thing that could work. Evaluated leave-one-group-out where a grouping exists."
+    },
+    {
+      "name": "pooled_vs_within",
+      "family": "unit_of_analysis",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "'minority_label' holds up pooled (0.501 vs 0.501 within)",
+      "before": 0.5008632136572916,
+      "after": 0.5010035837382792,
+      "detail": {
+        "features": [
+          {
+            "feature": "minority_label",
+            "pooled": 0.5010035837382792,
+            "within_mean": 0.5008632136572916,
+            "within_min": 0.48960697092096694,
+            "per_group": {
+              "0": {
+                "score": 0.5041039450293121,
+                "mean_feature": 0.044487991994663106,
+                "base_rate": 0.05828885923949299,
+                "n": 23984
+              },
+              "1": {
+                "score": 0.49931118356905463,
+                "mean_feature": 0.043293747219275126,
+                "base_rate": 0.0456552243403265,
+                "n": 29219
+              },
+              "2": {
+                "score": 0.5029362814505041,
+                "mean_feature": 0.05879265091863517,
+                "base_rate": 0.049606299212598425,
+                "n": 22860
+              },
+              "3": {
+                "score": 0.5163836020597653,
+                "mean_feature": 0.07487067791995644,
+                "base_rate": 0.043288864688265725,
+                "n": 33057
+              },
+              "4": {
+                "score": 0.48960697092096694,
+                "mean_feature": 0.04383408519302168,
+                "base_rate": 0.062317857000279454,
+                "n": 25049
+              },
+              "5": {
+                "score": 0.4928372989141459,
+                "mean_feature": 0.03201688802885038,
+                "base_rate": 0.03856979505673322,
+                "n": 22738
+              }
+            }
+          }
+        ],
+        "offset_vs_baserate_spearman": 0.2
+      },
+      "why": "A per-unit ranking is not a usable score. If each unit sits at its own offset, pooling destroys the ranking -- and pooling is how the score gets used."
+    },
+    {
+      "name": "outcome_is_threshold",
+      "family": "measurement_artifact",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "no column separates the outcome perfectly",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "dynamic_range",
+      "family": "dynamic_range",
+      "applied": true,
+      "verdict": "survived",
+      "headline": "outcome has usable resolution over 156907 rows",
+      "before": null,
+      "after": null,
+      "detail": {
+        "n": 156907,
+        "positive_rate": 0.0492967171636702,
+        "n_positive": 7735,
+        "units_with_one_class_only": []
+      },
+      "why": "An assay that cannot express the outcome produces confident nulls."
+    },
+    {
+      "name": "unit_identity_baseline",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: fewer than 20 units",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "label_circularity",
+      "family": "measurement_artifact",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical column to check",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "selection_on_outcome",
+      "family": "selection_on_outcome",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: outcome not declared as derived from measured columns",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "composition_confound",
+      "family": "composition_confound",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no categorical class column to compare across",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    },
+    {
+      "name": "identity_leakage",
+      "family": "leakage",
+      "applied": false,
+      "verdict": "not_applicable",
+      "headline": "not applicable: no identity columns declared",
+      "before": null,
+      "after": null,
+      "detail": {},
+      "why": ""
+    }
+  ]
+}
